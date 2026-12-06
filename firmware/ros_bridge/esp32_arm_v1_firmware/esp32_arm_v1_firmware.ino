@@ -24,7 +24,11 @@
 // Set USE_PCA9685 to 1 if using PCA9685 I2C 16-ch driver (SDA=21, SCL=22)
 // Set USE_PCA9685 to 0 if servos are wired directly to ESP32 GPIO pins
 // ----------------------------------------------------------------------------
-#define USE_PCA9685 0
+#define USE_PCA9685 1
+
+// Pulse width range for MG996R / MG90S at 50Hz
+#define SERVO_MIN_US 500
+#define SERVO_MAX_US 2500
 
 // Optional Wi-Fi TCP Bridge (Set USE_WIFI to 1 and fill SSID/PASS if wireless)
 #define USE_WIFI 1
@@ -36,10 +40,7 @@ const uint16_t TCP_PORT = 8888;
   #include <Wire.h>
   #include <Adafruit_PWMServoDriver.h>
   Adafruit_PWMServoDriver pca = Adafruit_PWMServoDriver(0x40);
-  // Pulse width range for MG996R / MG90S at 50Hz (out of 4096 ticks = 20,000 us)
-  #define SERVO_MIN_US 500
-  #define SERVO_MAX_US 2500
-  const uint8_t SERVO_CHANNELS[6] = {0, 1, 2, 3, 4, 5}; // PCA9685 CH0 .. CH5
+  const uint8_t SERVO_CHANNELS[6] = {0, 1, 2, 3, 4, 6}; // PCA9685 CH0..CH4, J6 on CH6
 #else
   #include <ESP32Servo.h>
   Servo servos[6];
@@ -57,15 +58,15 @@ const uint16_t TCP_PORT = 8888;
 // SERVO SAFETY LIMITS & SMOOTH RAMPING STATE
 // ----------------------------------------------------------------------------
 const int NUM_SERVOS = 6;
-const float HOME_DEG[6] = {90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f};
-const float MIN_DEG[6]  = {10.0f, 15.0f, 15.0f, 15.0f,  0.0f, 40.0f};
-const float MAX_DEG[6]  = {170.0f, 165.0f, 165.0f, 165.0f, 180.0f, 130.0f};
+const float HOME_DEG[6] = {90.0f, 90.0f, 150.0f, 150.0f, 40.0f, 90.0f};
+const float MIN_DEG[6]  = {10.0f, 15.0f,  15.0f,  15.0f,  0.0f, 40.0f};
+const float MAX_DEG[6]  = {170.0f, 180.0f, 180.0f, 170.0f, 180.0f, 130.0f};
 
-float currentDeg[6] = {90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f};
-float targetDeg[6]  = {90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f};
+float currentDeg[6] = {90.0f, 90.0f, 150.0f, 150.0f, 40.0f, 90.0f};
+float targetDeg[6]  = {90.0f, 90.0f, 150.0f, 150.0f, 40.0f, 90.0f};
 
-// Maximum degrees change per 20ms update tick (~90 deg/sec smooth motion)
-const float MAX_STEP_PER_TICK = 1.8f;
+// Maximum degrees change per 20ms update tick (~160 deg/sec fast & smooth)
+const float MAX_STEP_PER_TICK = 3.2f;
 unsigned long lastUpdateMs = 0;
 
 // ----------------------------------------------------------------------------

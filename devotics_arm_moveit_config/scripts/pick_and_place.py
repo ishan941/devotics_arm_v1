@@ -45,9 +45,9 @@ class DevoticsV1PickAndPlace(Node):
             'gripper_right_finger_joint',
         ]
 
-        # Exact TCP world coordinates for Pick & Place stations
-        self.pick_xyz = (-0.220, 0.130, 0.071)
-        self.place_xyz = (-0.215, -0.137, 0.071)
+        # Exact TCP world coordinates for Pick & Place stations (2.4 cm above table)
+        self.pick_xyz = (-0.200, 0.118, 0.024)
+        self.place_xyz = (-0.196, -0.125, 0.024)
 
         self.get_logger().info('Waiting for MoveIt 2 / ros2_control trajectory servers...')
         self.arm_client.wait_for_server()
@@ -136,12 +136,16 @@ class DevoticsV1PickAndPlace(Node):
 
     def run_cycle(self):
         # Joint Poses: [joint_1, joint_2, joint_3, joint_4, joint_5]
+        # Calibrated to exact observed physical servo angles:
+        #   HOME:       J1=115, J2=90,  J3=150, J4=150, J5=40
+        #   PICK_POSE:  J1=120, J2=155, J3=96,  J4=142, J5=80 (just above ground)
+        #   PLACE_POSE: J1=70,  J2=138, J3=108, J4=140, J5=80 (slightly higher)
         HOME = [0.0, 0.0, 0.0, 0.0, 0.0]
-        READY = [0.0, -0.20, -0.15, 0.20, 0.0]
-        PICK_APPROACH = [-0.55, -0.25, -0.25, 0.15, 0.0]
-        PICK_POSE = [-0.55, -0.55, -0.50, 0.35, 0.0]
-        PLACE_APPROACH = [0.55, -0.25, -0.25, 0.15, 0.0]
-        PLACE_POSE = [0.55, -0.55, -0.50, 0.35, 0.0]
+        READY = [0.0, -0.35, -0.35, -0.10, 0.0]
+        PICK_APPROACH = [-0.0873, -0.6109, -0.8727, -0.1745, 0.6981]
+        PICK_POSE = [-0.0873, -1.1345, -0.9425, -0.1396, 0.6981]
+        PLACE_APPROACH = [0.7854, -0.6109, -0.8727, -0.1745, 0.6981]
+        PLACE_POSE = [0.7854, -0.8378, -0.7330, -0.1745, 0.6981]
 
         GRIPPER_OPEN = 0.012
         GRIPPER_CLOSED = -0.004
@@ -149,45 +153,45 @@ class DevoticsV1PickAndPlace(Node):
         # Spawn object at Pick station
         for _ in range(3):
             self.publish_object_marker('world', self.pick_xyz, grasped=False)
-            time.sleep(0.1)
+            time.sleep(0.05)
 
         # 1. Move to Ready & Open Gripper
-        self.move_arm('1/9 READY', READY, duration_sec=2.0)
-        self.move_gripper('2/9 OPEN GRIPPER', GRIPPER_OPEN, duration_sec=1.0)
+        self.move_arm('1/9 READY', READY, duration_sec=1.0)
+        self.move_gripper('2/9 OPEN GRIPPER', GRIPPER_OPEN, duration_sec=0.5)
 
         # 2. Approach Pick Station
-        self.move_arm('3/9 PICK APPROACH', PICK_APPROACH, duration_sec=2.2)
+        self.move_arm('3/9 PICK APPROACH', PICK_APPROACH, duration_sec=1.1)
 
         # 3. Descend to Pick Pose
-        self.move_arm('4/9 DESCEND TO PICK', PICK_POSE, duration_sec=1.8)
-        time.sleep(0.3)
+        self.move_arm('4/9 DESCEND TO PICK', PICK_POSE, duration_sec=1.0)
+        time.sleep(0.2)
 
         # 4. Grasp Object & Attach Marker to tool0
-        self.move_gripper('5/9 GRASP OBJECT', GRIPPER_CLOSED, duration_sec=1.0)
+        self.move_gripper('5/9 GRASP OBJECT', GRIPPER_CLOSED, duration_sec=0.5)
         self.publish_object_marker('tool0', (0.0, 0.0, 0.0), grasped=True)
-        time.sleep(0.4)
+        time.sleep(0.2)
 
         # 5. Lift Object
-        self.move_arm('6/9 LIFT OBJECT', PICK_APPROACH, duration_sec=1.8)
+        self.move_arm('6/9 LIFT OBJECT', PICK_APPROACH, duration_sec=1.0)
         self.publish_object_marker('tool0', (0.0, 0.0, 0.0), grasped=True)
 
         # 6. Swing Across to Place Station
-        self.move_arm('7/9 SWING TO PLACE', PLACE_APPROACH, duration_sec=2.8)
+        self.move_arm('7/9 SWING TO PLACE', PLACE_APPROACH, duration_sec=1.4)
         self.publish_object_marker('tool0', (0.0, 0.0, 0.0), grasped=True)
 
         # 7. Descend to Place Pose
-        self.move_arm('8/9 DESCEND TO PLACE', PLACE_POSE, duration_sec=1.8)
-        time.sleep(0.3)
+        self.move_arm('8/9 DESCEND TO PLACE', PLACE_POSE, duration_sec=1.0)
+        time.sleep(0.2)
 
         # 8. Release Object at Place Station
-        self.move_gripper('9/9 RELEASE OBJECT', GRIPPER_OPEN, duration_sec=1.0)
+        self.move_gripper('9/9 RELEASE OBJECT', GRIPPER_OPEN, duration_sec=0.5)
         self.publish_object_marker('world', self.place_xyz, grasped=False)
-        time.sleep(0.4)
+        time.sleep(0.2)
 
         # 9. Retract & Return Home
-        self.move_arm('RETRACT', PLACE_APPROACH, duration_sec=1.8)
-        self.move_gripper('NEUTRAL GRIPPER', 0.0, duration_sec=1.0)
-        self.move_arm('HOME', HOME, duration_sec=2.2)
+        self.move_arm('RETRACT', PLACE_APPROACH, duration_sec=1.0)
+        self.move_gripper('NEUTRAL GRIPPER', 0.0, duration_sec=0.5)
+        self.move_arm('HOME', HOME, duration_sec=1.2)
         self.get_logger().info('Pick & Place cycle completed successfully!')
 
 

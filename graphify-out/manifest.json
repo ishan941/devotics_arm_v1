@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "devotics_arm_moveit_config/CMakeLists.txt": {
-    "mtime": 1794753036.2623193,
-    "seen": 1794753039.4125621,
-    "ast_hash": "1e190e49ce9d5502e2cb1716720a78e9",
+    "mtime": 1794916223.8705635,
+    "seen": 1794916234.1704254,
+    "ast_hash": "b8559f643166bafa4ac43b54a8bc499a",
     "semantic_hash": ""
   },
   "devotics_arm_moveit_config/config/joint_limits.yaml": {
@@ -150,15 +150,207 @@
     "semantic_hash": ""
   },
   "devotics_arm_moveit_config/scripts/esp32_bridge.py": {
-    "mtime": 1794753013.1357615,
-    "seen": 1794753039.4125547,
-    "ast_hash": "12c423051b05422c34c365740a41d3fe",
+    "mtime": 1794804527.090884,
+    "seen": 1794916234.1704082,
+    "ast_hash": "575fb8880a00d3dab40f19f85bd73eda",
     "semantic_hash": ""
   },
   "devotics_arm_moveit_config/config/esp32_calibration.yaml": {
     "mtime": 1794753011.1917148,
     "seen": 1794753039.4125626,
     "ast_hash": "ffa6a01b7525d4b7c79727154718cf17",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_BusIO_Register.cpp": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798496,
+    "ast_hash": "5aa4308d268e672c66b8f61a31845562",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_BusIO_Register.h": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798503,
+    "ast_hash": "7dbc948b8698dcf2552af37287bd9ee4",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_GenericDevice.cpp": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.479851,
+    "ast_hash": "a0970411e5b68f5b638194f19ba8a3ab",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_GenericDevice.h": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798517,
+    "ast_hash": "0cd1609a504aa0725f90263cf488aca4",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_I2CDevice.cpp": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798522,
+    "ast_hash": "9134095332dfc278dfbee6fc42f2da45",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_I2CDevice.h": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.479853,
+    "ast_hash": "2e263335be71d05640992de7104eae5f",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_I2CRegister.h": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798534,
+    "ast_hash": "9c3ae58ad90e249f402c15917c601bdc",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_SPIDevice.cpp": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798539,
+    "ast_hash": "b5405112a69c82b638e55573798aac02",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/Adafruit_SPIDevice.h": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798546,
+    "ast_hash": "1eefa6e55fec12861bc676fce188104a",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/Adafruit_PWMServoDriver.cpp": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.479855,
+    "ast_hash": "89954a5eb11556adcebbf0d25d135688",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/Adafruit_PWMServoDriver.h": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.4798574,
+    "ast_hash": "4289088b2cf8b5099b1a0d05cfb32378",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/ESP32Servo/AddDoxygenToGHPages.sh": {
+    "mtime": 1780237915.0,
+    "seen": 1794804484.4798582,
+    "ast_hash": "055759cee2cf78fa71e795e4b34c8903",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/ESP32Servo/src/ESP32PWM.cpp": {
+    "mtime": 1780237915.0,
+    "seen": 1794804484.4798586,
+    "ast_hash": "387463f521f76ddf1929eddd483b1055",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/ESP32Servo/src/ESP32PWM.h": {
+    "mtime": 1780237915.0,
+    "seen": 1794804484.479859,
+    "ast_hash": "3f4220b7877b061a2622c2f611e1eb77",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/ESP32Servo/src/ESP32Servo.cpp": {
+    "mtime": 1780237915.0,
+    "seen": 1794804484.4798598,
+    "ast_hash": "476899ed654daddf37fe5e7dcb23693b",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/ESP32Servo/src/ESP32Servo.h": {
+    "mtime": 1780237915.0,
+    "seen": 1794804484.4798603,
+    "ast_hash": "336e63afd4cb0a9f239103dd4c51e3f2",
+    "semantic_hash": ""
+  },
+  "docs/esp32_hardware_wiring_guide.md": {
+    "mtime": 1794801951.419638,
+    "seen": 1794804484.4798727,
+    "ast_hash": "9a2d631a9d48b2fbb0dd8296b4c7f1cd",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/.github/ISSUE_TEMPLATE.md": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798741,
+    "ast_hash": "c851f14daeded7c863dfa2a642f6c728",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/.github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798746,
+    "ast_hash": "1b2460b6978292485039f43fea7bccfb",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/.github/workflows/githubci.yml": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798753,
+    "ast_hash": "92a2fd1f2ddbbde1b8b3d2b6d5e7cfb1",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/CMakeLists.txt": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.4798758,
+    "ast_hash": "4feb1fc19b38b27a05bcea2ebfe8db61",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit BusIO/README.md": {
+    "mtime": 1758572290.0,
+    "seen": 1794804484.479876,
+    "ast_hash": "0c6e99e6b122c97dd9ec72fdea80e082",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/.github/ISSUE_TEMPLATE.md": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.4798765,
+    "ast_hash": "c851f14daeded7c863dfa2a642f6c728",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/.github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.4798775,
+    "ast_hash": "1b2460b6978292485039f43fea7bccfb",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/.github/workflows/githubci.yml": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.4798791,
+    "ast_hash": "eae82926bb055e9591ab8e08eebbc0c0",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/README.md": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.4798796,
+    "ast_hash": "8620b31349ad659c37102dc45fc6095a",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/keywords.txt": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.47988,
+    "ast_hash": "ed58883ba898a05dfd776c3ba309034b",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/Adafruit PWM Servo Driver Library/license.txt": {
+    "mtime": 1772070407.0,
+    "seen": 1794804484.4798808,
+    "ast_hash": "1929557236daebda3144fd91d45aadb5",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/ESP32Servo/README.md": {
+    "mtime": 1780237915.0,
+    "seen": 1794804484.4798813,
+    "ast_hash": "e29760dfc785a2f455a8d7f9f3a4a730",
+    "semantic_hash": ""
+  },
+  "firmware/ros_bridge/esp32_arm_v1_firmware/.pio/libdeps/esp32dev/ESP32Servo/keywords.txt": {
+    "mtime": 1780237915.0,
+    "seen": 1794804484.4798818,
+    "ast_hash": "d3d5c28e7fea78b90d1296d066dd40b5",
+    "semantic_hash": ""
+  },
+  "connectesp.sh": {
+    "mtime": 1794914248.9974709,
+    "seen": 1794916234.1703966,
+    "ast_hash": "eac05a03c0a3e214a053f213f0fdca6e",
+    "semantic_hash": ""
+  },
+  "devotics_arm_moveit_config/scripts/calibrate_esp32.py": {
+    "mtime": 1794916222.3005142,
+    "seen": 1794916234.170407,
+    "ast_hash": "9459e1e1c55ac7c7513e4839c3cbf43c",
     "semantic_hash": ""
   }
 }

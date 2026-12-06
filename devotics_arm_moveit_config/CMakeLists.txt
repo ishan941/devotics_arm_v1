@@ -17,6 +17,7 @@ install(
   PROGRAMS
     scripts/pick_and_place.py
     scripts/esp32_bridge.py
+    scripts/calibrate_esp32.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
